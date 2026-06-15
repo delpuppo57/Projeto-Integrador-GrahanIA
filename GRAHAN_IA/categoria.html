@@ -1,0 +1,359 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorias | GrahanIA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=ai-input-focus-clean-1">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <main class="page-content">
+
+            <nav class="system-top-menu">
+                <div class="system-nav-links">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="transacoes.html">Transações</a>
+                    <a href="fechamento.html">Fechamento</a>
+                    <a href="consultor.html">Consultor IA</a>
+                </div>
+
+                <div class="user-menu" data-user-menu>
+                    <button type="button" class="user-menu-trigger is-active" data-user-menu-trigger aria-expanded="false" aria-label="Abrir menu do usuário">
+                        <span class="user-avatar">NS</span>
+                        <span class="user-meta">
+                            <strong>Nicolas</strong>
+                            <small>Nicolas Santos</small>
+                        </span>
+                        <span class="user-menu-arrow">›</span>
+                    </button>
+
+                    <div class="user-menu-panel" data-user-menu-panel hidden>
+                        <a href="perfil.html">
+                            <span>Perfil</span>
+                        </a>
+
+                        <a href="configuracoes.html">
+                            <span>Configurações</span>
+                        </a>
+
+                        <a href="index.html" class="user-menu-logout" data-logout>
+                            <span>Sair</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+        <header class="page-header">
+            <div>
+                <h1>Categorias</h1>
+                <p>Organize seus gastos e ganhos por tipo para entender melhor seu dinheiro.</p>
+            </div>
+
+            <div class="page-actions">
+                <a href="#nova-categoria" class="new-button">+ Criar categoria</a>
+            </div>
+        </header>
+
+        <section class="cards-row" id="resumo">
+            <article class="money-card">
+                <div>
+                    <p>Total de categorias</p>
+                    <h2 data-category-total>0</h2>
+                    <small>Categorias cadastradas</small>
+                </div>
+
+                <div class="card-icon">#</div>
+            </article>
+
+            <article class="money-card">
+                <div>
+                    <p>Mais usada</p>
+                    <h2 data-category-expense>Aguardando dados</h2>
+                    <small>Maior limite de despesa</small>
+                </div>
+
+                <div class="card-icon">AL</div>
+            </article>
+
+            <article class="money-card">
+                <div>
+                    <p>Maior entrada</p>
+                    <h2 data-category-income>Aguardando dados</h2>
+                    <small>Principal categoria de receita</small>
+                </div>
+
+                <div class="card-icon">+</div>
+            </article>
+        </section>
+
+        <section class="chart-card" id="cartoes">
+            <div class="chart-header">
+                <p>Cartões</p>
+                <h2>Adicionar cartão</h2>
+            </div>
+
+            <form action="#" method="post" data-wallet-form>
+                <div class="form-grid">
+                    <div>
+                        <label for="nome-cartao">Nome do cartão</label>
+                        <input type="text" id="nome-cartao" name="apelido" class="form-field" placeholder="Ex.: Nubank, Santander, Inter" required>
+                    </div>
+
+                    <div>
+                        <label for="tipo-cartao">Tipo</label>
+                        <select id="tipo-cartao" name="tipo" class="form-field" required>
+                            <option value="cartao de credito">Crédito</option>
+                            <option value="conta corrente">Débito</option>
+                            <option value="cartao de credito">Crédito e débito</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="bandeira-cartao">Instituição</label>
+                        <select id="bandeira-cartao" name="instituicao" class="form-field" required>
+                            <option>Nubank</option>
+                            <option>Inter</option>
+                            <option>Santander</option>
+                            <option>Itaú</option>
+                            <option>Bradesco</option>
+                            <option>Banco do Brasil</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="limite-cartao">Limite</label>
+                        <input type="text" id="limite-cartao" name="limite-cartao" class="form-field" placeholder="R$ 0,00">
+                    </div>
+
+                    <div>
+                        <label for="fechamento-cartao">Dia de fechamento</label>
+                        <input type="number" id="fechamento-cartao" name="fechamento-cartao" class="form-field" placeholder="Ex.: 10">
+                    </div>
+
+                    <div>
+                        <label for="vencimento-cartao">Dia de vencimento</label>
+                        <input type="number" id="vencimento-cartao" name="vencimento-cartao" class="form-field" placeholder="Ex.: 17">
+                    </div>
+                </div>
+
+                <input type="hidden" name="saldo" value="0">
+
+                <div class="form-actions">
+                    <button type="submit" class="new-button">Cadastrar cartão</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <article class="chart-card" id="nova-categoria">
+                <div class="chart-header">
+                    <p>Cadastro</p>
+                    <h2>Nova categoria</h2>
+                </div>
+
+                <form action="#" method="post" data-category-form>
+                    <div class="form-grid">
+                        <div>
+                            <label for="nome-categoria">Nome da categoria</label>
+                            <input 
+                                type="text" 
+                                id="nome-categoria" 
+                                name="nome-categoria" 
+                                class="form-field" 
+                                placeholder="Ex.: Alimentação"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label for="tipo-categoria">Tipo</label>
+                            <select id="tipo-categoria" name="tipo-categoria" class="form-field" required>
+                                <option value="">Selecione</option>
+                                <option value="despesa">Despesa</option>
+                                <option value="receita">Receita</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="icone-categoria">Ícone</label>
+                            <select id="icone-categoria" name="icone-categoria" class="form-field">
+                                <option>Alimentação</option>
+                                <option>Transporte</option>
+                                <option>Moradia</option>
+                                <option>Lazer</option>
+                                <option>Salário</option>
+                                <option>Investimentos</option>
+                                <option>Cartão</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="limite-categoria">Limite mensal</label>
+                            <input 
+                                type="text" 
+                                id="limite-categoria" 
+                                name="limite-categoria" 
+                                class="form-field" 
+                                placeholder="Ex.: R$ 500,00"
+                            >
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="descricao-categoria">Descrição</label>
+                        <input 
+                            type="text" 
+                            id="descricao-categoria" 
+                            name="descricao-categoria" 
+                            class="form-field" 
+                            placeholder="Ex.: gastos com mercado, delivery e restaurantes"
+                        >
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="new-button">Salvar categoria</button>
+                        <button type="reset" class="date-button">Limpar</button>
+                    </div>
+                </form>
+            </article>
+
+            <article class="ia-card">
+                <h2>A IA pode organizar suas categorias automaticamente.</h2>
+
+                <p>
+                    A GrahanIA analisa suas transações e sugere categorias para melhorar seus relatórios.
+                    Quanto mais organizadas forem suas categorias, mais certeiras ficam as recomendações.
+                </p>
+
+                <div class="ia-stats">
+                    <div>
+                        <span>Sem categoria</span>
+                        <strong>0</strong>
+                    </div>
+
+                    <div>
+                        <span>Precisão estimada</span>
+                        <strong>Aguardando dados</strong>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <article class="chart-card" id="categorias-gastos">
+                <div class="chart-header">
+                    <p>Gastos</p>
+                    <h2>Categorias de saída</h2>
+                </div>
+
+                <div class="transaction-list" data-category-list="despesa">
+                    <article>
+                        <h3>Alimentação</h3>
+                        <p>Mercado, restaurantes e delivery - limite mensal: R$ 900,00.</p>
+                    </article>
+
+                    <article>
+                        <h3>Transporte</h3>
+                        <p>Aplicativos, combustível e ônibus - limite mensal: R$ 400,00.</p>
+                    </article>
+
+                    <article>
+                        <h3>Moradia</h3>
+                        <p>Aluguel, energia, água e internet - limite mensal: R$ 1.200,00.</p>
+                    </article>
+
+                    <article>
+                        <h3>Lazer</h3>
+                        <p>Jogos, cinema, streaming e rolês - limite mensal: R$ 300,00.</p>
+                    </article>
+                </div>
+            </article>
+
+            <article class="chart-card" id="categorias-ganhos">
+                <div class="chart-header">
+                    <p>Ganhos</p>
+                    <h2>Categorias de entrada</h2>
+                </div>
+
+                <div class="transaction-list" data-category-list="receita">
+                    <article>
+                        <h3>Salário</h3>
+                        <p>Entrada fixa mensal principal.</p>
+                    </article>
+
+                    <article>
+                        <h3>Freelance</h3>
+                        <p>Serviços extras, trabalhos pontuais e projetos.</p>
+                    </article>
+
+                    <article>
+                        <h3>Investimentos</h3>
+                        <p>Rendimentos, dividendos e aplicações financeiras.</p>
+                    </article>
+
+                    <article>
+                        <h3>Outros ganhos</h3>
+                        <p>Presentes, reembolsos, vendas e entradas variadas.</p>
+                    </article>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="chart-card">
+            <div class="chart-header">
+                <p>Distribuição</p>
+                <h2>Resumo por categoria</h2>
+            </div>
+
+            <div class="ia-stats simple-stats" data-category-summary>
+                <div>
+                    <span>Nenhuma categoria cadastrada</span>
+                    <strong>R$ 0,00</strong>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 GrahanIA - Organização de categorias financeiras</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/tema.js"></script>
+<script src="js/api.js"></script>
+<script src="js/grahania-app.js"></script>
+<script src="js/transicoes.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

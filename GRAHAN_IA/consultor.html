@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultor IA | GrahanIA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=ai-input-focus-clean-1">
+</head>
+<body>
+
+    <div class="app-layout ai-layout" data-ai-layout>
+        <aside class="sidebar consultor-sidebar ai-history-sidebar">
+            <div>
+                <div class="ai-sidebar-top">
+                    <a href="dashboard.html" class="sidebar-logo">
+                        <img src="img/logo.png" alt="Logotipo da GrahanIA">
+                        <h2>GrahanIA</h2>
+                    </a>
+
+                    <button type="button" class="sidebar-toggle" data-sidebar-toggle aria-label="Recolher histórico">‹</button>
+                </div>
+
+                <a href="#" class="new-chat">+ Nova conversa</a>
+
+                <nav class="history ai-history">
+                    <h3>Histórico</h3>
+
+                    <div class="history-item active" data-history-item>
+                        <a href="#">Nova conversa</a>
+                        <button type="button" class="history-menu-button" data-history-menu aria-label="Opções da conversa">...</button>
+                    </div>
+                </nav>
+            </div>
+
+            <a href="dashboard.html" class="sidebar-bottom-link">← Voltar ao dashboard</a>
+        </aside>
+
+        <button type="button" class="sidebar-restore" data-sidebar-toggle aria-label="Mostrar histórico">☰</button>
+
+        <main class="page-content chat-page ai-consultor-page" data-ai-page>
+            <nav class="system-top-menu">
+                <div class="system-nav-links">
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="transacoes.html">Transações</a>
+                    <a href="fechamento.html">Fechamento</a>
+                    <a href="consultor.html" class="active">Consultor IA</a>
+                </div>
+
+                <div class="user-menu" data-user-menu>
+                    <button type="button" class="user-menu-trigger" data-user-menu-trigger aria-expanded="false" aria-label="Abrir menu do usuário">
+                        <span class="user-avatar">NS</span>
+                        <span class="user-meta">
+                            <strong>Nicolas</strong>
+                            <small>Nicolas Santos</small>
+                        </span>
+                        <span class="user-menu-arrow">›</span>
+                    </button>
+
+                    <div class="user-menu-panel" data-user-menu-panel hidden>
+                        <a href="perfil.html">
+                            <span>Perfil</span>
+                        </a>
+
+                        <a href="configuracoes.html">
+                            <span>Configurações</span>
+                        </a>
+
+                        <a href="index.html" class="user-menu-logout" data-logout>
+                            <span>Sair</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <section class="ai-chat-shell" data-ai-shell>
+                <div class="ai-hero ai-empty-state" data-ai-empty-state>
+                    <div class="ai-hero-title">
+                        <h1>O que você quer <span>perguntar</span> agora?</h1>
+                        <p>Mentor financeiro inteligente pronto para guiar seu patrimônio.</p>
+                    </div>
+
+                    <div class="ai-suggestion-grid">
+                        <a href="#">Qual a melhor estratégia para reserva de emergência?</a>
+                        <a href="#">Como a taxa SELIC afeta meus investimentos hoje?</a>
+                        <a href="#">Explique dividendos para um iniciante</a>
+                        <a href="#">Dicas para reduzir gastos fixos mensais</a>
+                    </div>
+                </div>
+
+                <section class="ai-thread" data-ai-thread hidden aria-live="polite"></section>
+
+                <div class="ai-composer-wrap" data-ai-composer-wrap>
+                    <form class="ai-search-box" action="#" method="post">
+                        <label for="mensagem-ia" class="visually-hidden">Mensagem para a IA</label>
+                        <textarea id="mensagem-ia" name="mensagem" placeholder="Pergunte sobre mercado, investimentos ou dicas..."></textarea>
+
+                        <div class="ai-search-footer">
+                            <button type="submit" aria-label="Enviar pergunta">➤</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <p>© 2026 GrahanIA - Consultor financeiro inteligente</p>
+            </footer>
+        </main>
+
+        <div class="history-actions" data-history-actions hidden>
+            <button type="button" data-history-rename>Renomear</button>
+            <button type="button" data-history-delete>Excluir</button>
+        </div>
+    </div>
+
+    <script src="js/tema.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/grahania-app.js"></script>
+    <script src="js/consultor.js"></script>
+    <script src="js/transicoes.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
